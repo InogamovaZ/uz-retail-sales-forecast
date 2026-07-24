@@ -97,7 +97,7 @@ Additional official sources may be used if they improve the analysis.
 
 ## Results
 
-
+During data validation, one negative monthly value was detected for the Fergana region (November 2023). Investigation showed that it results from a decrease in the official cumulative value published by Stat.uz between October and November 2023. The transformation algorithm was verified manually and produced the expected result. The observation was retained to preserve fidelity to the official data source.
 
 ---
 
