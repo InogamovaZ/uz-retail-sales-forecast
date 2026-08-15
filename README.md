@@ -1,117 +1,165 @@
-# Retail sales forecasting in Uzbekistan using official statistics
-> **Status:**  In Development
+# Retail Sales Forecasting in Uzbekistan
+
+End-to-end data science project for forecasting retail sales in Uzbekistan using statistical time series models and Streamlit.
+
 ## Project Overview
 
-This project aims to develop an end-to-end data science solution for forecasting retail sales in Uzbekistan using official government statistics.
-
-The project includes data collection, data preprocessing, exploratory data analysis (EDA), feature engineering, forecasting model development, model evaluation, and an interactive dashboard for presenting the results.
-
----
+This repository presents a complete time series forecasting workflow for monthly retail sales in Uzbekistan using official government statistics. It covers data loading, preprocessing, validation, exploratory analysis, model comparison, SARIMA tuning, final forecasting, and an interactive Streamlit dashboard.
 
 ## Business Problem
 
-Retail sales are a key indicator of economic activity. Businesses, investors, and government agencies use retail sales trends to assess consumer demand, track economic growth, and guide strategic planning.
+Retail sales are a key indicator of economic activity. Businesses, investors, researchers, and public-sector analysts can use retail sales forecasts to understand consumer demand, monitor economic growth, and support planning decisions.
 
-This project focuses on analyzing historical retail sales data from Uzbekistan and building forecasting models based on official government statistics.
+## Data
 
----
+Primary source: Statistics Agency of Uzbekistan.
 
-## Project Goal
+Dataset characteristics:
 
-Build an end-to-end data science solution that collects official retail sales data, performs exploratory analysis, develops forecasting models, evaluates model performance, and presents the results through an interactive dashboard.
+- Monthly observations from January 2020 to June 2026
+- Republic-level series and 14 administrative regions
+- Retail sales reported in million UZS
+- Original cumulative monthly values transformed into monthly retail sales
 
----
+During validation, one negative monthly value was detected for the Fergana region in November 2023. Manual inspection showed that it comes from a decrease in the official cumulative value between October and November 2023. The observation is retained to preserve fidelity to the official source.
 
-## Stakeholders
+## Final Model
 
-- Retail companies
-- Government analysts
-- Investors
-- Researchers
-- Students
+The best-performing model is:
 
----
+**SARIMA(2,1,2)(1,1,1,12)**
 
-## Research Questions
+Performance on the test period:
 
-- How have retail sales in Uzbekistan changed over time?
-- Are there long-term trends?
-- Are there seasonal patterns?
-- Which forecasting model performs best?
-- How accurately can future retail sales be predicted?
-- What insights can decision-makers gain from historical retail sales patterns?
-- How can the results be presented to non-technical users?
+| Metric | Value |
+| --- | ---: |
+| MAE | 3,737,429 |
+| RMSE | 6,600,003 |
+| MAPE | 6.75% |
 
----
+The final 12-month forecast is saved in:
 
-## Data Sources
+- [`data/processed/final_sarima_forecast.csv`](data/processed/final_sarima_forecast.csv)
+- [`data/processed/future_forecast.csv`](data/processed/future_forecast.csv)
 
-Primary source:
+## Repository Structure
 
-- Official Statistics Agency of Uzbekistan (Stat.uz)
+```text
+.
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+│   └── retail_sales_forecasting.ipynb
+├── pages/
+│   ├── about.py
+│   ├── eda.py
+│   ├── forecasting_models.py
+│   └── future_forecast.py
+├── reports/
+│   ├── article/
+│   └── figures/
+├── src/
+│   └── data/
+├── streamlit_app.py
+├── requirements.txt
+└── environment.yml
+```
 
-Additional official sources may be used if they improve the analysis.
+## Installation
 
----
+Clone the repository and install dependencies:
 
-## Expected Deliverables
+```bash
+git clone https://github.com/<your-username>/uz-retail-sales-forecast.git
+cd uz-retail-sales-forecast
+python -m venv .venv
+```
 
-### Data
+Activate the environment:
 
-- Data collection pipeline
-- Cleaned dataset
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
-### Analysis
+# macOS/Linux
+source .venv/bin/activate
+```
 
-- Exploratory Data Analysis (EDA)
-- Feature engineering
+Install packages:
 
-### Modeling
+```bash
+pip install -r requirements.txt
+```
 
-- Forecasting models
-- Model evaluation
+Conda users can use:
 
-### Presentation
+```bash
+conda env create -f environment.yml
+conda activate uz-retail-env
+```
 
-- Interactive Streamlit dashboard
+## Reproduce the Data Pipeline
 
-### Documentation
+Run the ETL pipeline from the repository root:
 
-- Professional GitHub repository
-- Technical article
-- Portfolio-ready project
+```bash
+python -m src.data.run_pipeline
+```
 
----
+This regenerates:
 
-## Project Structure
+- `data/processed/retail_sales_processed.csv`
 
+## Run the Notebook
 
+Open and run the full notebook:
 
----
+```bash
+jupyter lab notebooks/retail_sales_forecasting.ipynb
+```
+
+The notebook compares baseline, exponential smoothing, ARIMA, and SARIMA models, then uses the tuned **SARIMA(2,1,2)(1,1,1,12)** model for the final forecast.
+
+## Run the Streamlit Dashboard
+
+Launch the dashboard from the repository root:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Dashboard pages:
+
+- Exploratory Data Analysis
+- Forecasting Model Comparison
+- Future Forecast
+- About the Project
+
+## Reports and Figures
+
+- [Technical report](reports/article/Retail_Sales_Forecasting_in_Uzbekistan_Using_Statistical_Time_Series_Models.docx)
+- [Monthly retail sales trend](reports/figures/monthly_retail_sales_trend.png)
+- [Regional average sales](reports/figures/regional_average_sales.png)
 
 ## Technologies
 
-
-
----
-
-## Results
-
-During data validation, one negative monthly value was detected for the Fergana region (November 2023). Investigation showed that it results from a decrease in the official cumulative value published by Stat.uz between October and November 2023. The transformation algorithm was verified manually and produced the expected result. The observation was retained to preserve fidelity to the official data source.
-
----
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Plotly
+- Scikit-learn
+- Statsmodels
+- Streamlit
 
 ## Future Improvements
 
+- Add macroeconomic indicators such as GDP, inflation, and exchange rates
+- Evaluate machine learning and deep learning forecasting models
+- Automate monthly data refreshes
+- Deploy the Streamlit dashboard publicly
 
----
+## Usage
 
-## Code Usage
-
-This repository is published as part of my professional portfolio.
-
-The source code is provided for learning, evaluation, and demonstration purposes only.
-
-No license has been granted for commercial use, redistribution, or incorporation into commercial products.
-
-If you would like to use any part of this project beyond what is permitted by applicable copyright law, please contact the author for permission.
+This repository is published as a professional data science portfolio project. The source code and data are provided for learning, evaluation, and demonstration purposes.

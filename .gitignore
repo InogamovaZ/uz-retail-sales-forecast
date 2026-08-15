@@ -1,73 +1,48 @@
-# ==========================
-# Python
-# ==========================
-
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# ==========================
-# Virtual Environments
-# ==========================
-
+# Virtual environments and local environment files
 .env
-.venv
+.env.*
+!.env.example
+.venv/
 venv/
-
-# Conda environments
+env/
+ENV/
 .conda/
 
-# ==========================
-# Jupyter Notebook
-# ==========================
-
+# Jupyter
 .ipynb_checkpoints/
 
-# ==========================
-# VS Code
-# ==========================
+# Streamlit local config and secrets
+.streamlit/secrets.toml
 
-.vscode/*
-!.vscode/settings.json
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# ==========================
-# macOS
-# ==========================
-
+# OS files
 .DS_Store
-
-# ==========================
-# Windows
-# ==========================
-
 Thumbs.db
 Desktop.ini
 
-# ==========================
-# Logs
-# ==========================
-
+# Logs and temporary files
 *.log
-
-# ==========================
-# Environment Variables
-# ==========================
-
-.env.local
-.env.*
-
-# ==========================
-# Temporary files
-# ==========================
-
 *.tmp
+*.temp
 *.bak
-*.swp
+~$*
 
-# ==========================
-# Machine Learning Models
-# ==========================
-
+# Local model artifacts and large generated binaries
 models/
 *.pkl
 *.joblib

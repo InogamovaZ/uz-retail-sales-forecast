@@ -6,10 +6,11 @@ This script is used to inspect the structure of the raw JSON dataset.
 
 from pathlib import Path
 
-from load_data import load_json
+from src.data.load_data import load_json
 
 
-FILE_PATH = Path("data/raw/retail_sales_2026-07-23.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+FILE_PATH = PROJECT_ROOT / "data" / "raw" / "retail_sales_2026-07-23.json"
 
 
 def main() -> None:

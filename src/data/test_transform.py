@@ -6,8 +6,8 @@ Simple script for testing transformation functions.
 
 from pathlib import Path
 
-from load_data import load_json
-from transform_data import (
+from src.data.load_data import load_json
+from src.data.transform_data import (
     create_dataframe,
     convert_cumulative_to_monthly,
     convert_date_column,
@@ -16,7 +16,8 @@ from transform_data import (
     reshape_to_tidy,
 )
 
-FILE_PATH = Path("data/raw/retail_sales_2026-07-23.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+FILE_PATH = PROJECT_ROOT / "data" / "raw" / "retail_sales_2026-07-23.json"
 
 
 def main() -> None:

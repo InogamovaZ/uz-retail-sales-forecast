@@ -6,9 +6,9 @@ Run the complete ETL pipeline.
 
 from pathlib import Path
 
-from load_data import load_json
-from save_data import save_to_csv
-from transform_data import (
+from src.data.load_data import load_json
+from src.data.save_data import save_to_csv
+from src.data.transform_data import (
     create_dataframe,
     convert_cumulative_to_monthly,
     convert_date_column,
@@ -16,14 +16,15 @@ from transform_data import (
     rename_columns,
     reshape_to_tidy,
 )
-from validate_data import (
+from src.data.validate_data import (
     check_duplicate_rows,
     check_missing_values,
     check_negative_sales,
 )
 
-RAW_DATA_PATH = Path("data/raw/retail_sales_2026-07-23.json")
-OUTPUT_PATH = Path("data/processed/retail_sales_processed.csv")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RAW_DATA_PATH = PROJECT_ROOT / "data" / "raw" / "retail_sales_2026-07-23.json"
+OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "retail_sales_processed.csv"
 
 
 def main() -> None:

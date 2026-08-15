@@ -6,8 +6,8 @@ Run basic validation checks on the transformed dataset.
 
 from pathlib import Path
 
-from load_data import load_json
-from transform_data import (
+from src.data.load_data import load_json
+from src.data.transform_data import (
     create_dataframe,
     convert_cumulative_to_monthly,
     convert_date_column,
@@ -15,7 +15,7 @@ from transform_data import (
     rename_columns,
     reshape_to_tidy,
 )
-from validate_data import (
+from src.data.validate_data import (
     check_duplicate_rows,
     check_missing_values,
     check_negative_sales,
@@ -23,7 +23,8 @@ from validate_data import (
     get_negative_sales,
 )
 
-FILE_PATH = Path("data/raw/retail_sales_2026-07-23.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+FILE_PATH = PROJECT_ROOT / "data" / "raw" / "retail_sales_2026-07-23.json"
 
 
 def main() -> None:
