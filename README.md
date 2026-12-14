@@ -71,7 +71,7 @@ The final 12-month forecast is saved in:
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/<your-username>/uz-retail-sales-forecast.git
+git clone https://github.com/InogamovaZ/uz-retail-sales-forecast.git
 cd uz-retail-sales-forecast
 python -m venv .venv
 ```
